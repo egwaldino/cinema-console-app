@@ -4,8 +4,7 @@ import java.io.FileNotFoundException;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
-import static admin.bibliotecaAdmin.imprimirEstatisticas;
-import static admin.bibliotecaAdmin.submenuConsultarFicheiros;
+import static admin.bibliotecaAdmin.*;
 
 public class admin {
 
@@ -29,11 +28,11 @@ public class admin {
             System.out.println("0 - VOLTAR");
             System.out.println("\n===================================================");
 
-            try{
+            try {
                 System.out.print("Escolher opção: ");
                 opcao = input.nextInt();
-            }catch (InputMismatchException exc){
-                opcao=-1;
+            } catch (InputMismatchException exc) {
+                opcao = -1;
                 input.nextLine();
             }
 
@@ -47,19 +46,21 @@ public class admin {
                     break;
 
                 case 3:
-                    //receitaSala()
+                    receitaSala();
                     break;
 
                 case 4:
-                    //receitaFilme()
+                    
+
+                    receitaFilme();
                     break;
 
                 case 5:
-                    //maiorReceita()
+                    maiorReceita();
                     break;
 
                 case 6:
-                    //resetarSala()
+                    // resetarSala()
                     break;
 
                 case 0:

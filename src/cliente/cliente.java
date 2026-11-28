@@ -1,21 +1,26 @@
 package cliente;
 
+import java.io.FileNotFoundException;
 import java.util.InputMismatchException;
 import java.util.Scanner;
+import static cliente.bibliotecaCliente.*;
+import static geral.bibliotecaBasica.*;
+
 
 public class cliente {
 
     /**
      * Função que apresenta o menu do Cliente
+     * @throws FileNotFoundException 
      */
-    public static void menuCliente() {
+    public static void menuCliente() throws FileNotFoundException {
         Scanner input = new Scanner(System.in);
 
         int opcao;
 
         do {
 
-            System.out.println("============= SEJA BEM VINDO/A =============\n");
+            System.out.println("\n============= SEJA BEM VINDO/A =============\n");
             System.out.println("1 - NOVO REGISTRO");
             System.out.println("2 - CONSULTAR CARTAZ CINEMATOGRAFICO");
             System.out.println("3 - PESQUISAR FILMES");
@@ -38,19 +43,19 @@ public class cliente {
 
             switch (opcao) {
                 case 1:
-                    //novoRegistro()
+                    novoRegistro();
                     break;
 
                 case 2:
-                    //consultarCartaz()
+                    imprimirFicheiros("GrandeEcra_Ficheiros/GrandeEcra_Cartaz.txt");
                     break;
 
                 case 3:
-                    //pesquisarFilmes()
+                    pesquisarFilmes();
                     break;
 
                 case 4:
-                    //visualizarSala()
+                    escolherSala();
                     break;
 
                 case 5:

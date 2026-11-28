@@ -2,7 +2,6 @@ import java.io.FileNotFoundException;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
-import static admin.admin.menuAdmin;
 import static admin.bibliotecaAdmin.auth;
 import static cliente.cliente.menuCliente;
 
@@ -57,10 +56,6 @@ public class menuInicial {
                     System.out.println("\nA opção selecionada é invalida");
                     break;
             }
-            //            }
-            //        while (opcao != 0) ;
-            //              }
-
 
         }
         while (opcao != 0);
