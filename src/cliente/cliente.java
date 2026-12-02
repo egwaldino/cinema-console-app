@@ -2,7 +2,10 @@ package cliente;
 
 import java.io.FileNotFoundException;
 import java.util.InputMismatchException;
-import static cliente.bibliotecaCliente.*;
+import static cliente.funcaoRegistoCliente.*;
+import static cliente.funcaoFilmesCliente.*;
+import static cliente.funcaoSalasCliente.*;
+import static cliente.funcaoReservasCliente.*;
 import static geral.bibliotecaBasica.*;
 
 
@@ -61,7 +64,7 @@ public class cliente {
                     break;
 
                 case 6:
-                    //recomendarFilmes()
+                    recomendarFilmes();
                     break;
 
                 case 7:

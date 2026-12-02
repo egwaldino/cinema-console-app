@@ -4,7 +4,11 @@ import java.io.FileNotFoundException;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
-import static admin.bibliotecaAdmin.*;
+import static admin.ficheirosAdmin.*;
+import static admin.funcaoVisualizarSala.*;
+import static admin.funcoesTopFilmes.*;
+import static admin.funcaoEstatisticas.*;
+
 
 public class admin {
 
@@ -54,7 +58,7 @@ public class admin {
                     break;
 
                 case 5:
-                    maiorReceita();
+                    topFilmes();
                     break;
 
                 case 6:

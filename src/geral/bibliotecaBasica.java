@@ -12,12 +12,12 @@ public class bibliotecaBasica {
      */
     public static Scanner input = new Scanner(System.in);
 
-    
+
     /**
-    Função que escreve, num ficheiro, algum conteúdo*
-    @param caminho  Caminho para o ficheiro a ser escrito
-    @param conteudo Conteúdo que queremos escrever
-    @throws FileNotFoundException Se o ficheiro existir apaga e escreve de novo | Se o ficheiro não existir, cria um novo*/
+     Função que escreve, num ficheiro, algum conteúdo*
+     @param caminho  Caminho para o ficheiro a ser escrito
+     @param conteudo Conteúdo que queremos escrever
+     @throws FileNotFoundException Se o ficheiro existir apaga e escreve de novo | Se o ficheiro não existir, cria um novo*/
     public static void escreverFicheiro(String caminho, String conteudo) throws FileNotFoundException {
         File ficheiro = new File(caminho);
         PrintWriter pw = new PrintWriter(ficheiro);
@@ -27,7 +27,7 @@ public class bibliotecaBasica {
         pw.close();
     }
 
-    
+
     /**
      * Função que lê um ficheiro matriz e retorna o seu conteúdo
      * @param caminho Caminho para o ficheiro a ser lido
@@ -90,7 +90,7 @@ public class bibliotecaBasica {
         printWriter.close();
     }
 
-    
+
     /**
      * Função que lê um ficheiro e retorna o seu conteúdo
      * @param caminho Caminho para o ficheiro a ser lido
@@ -105,7 +105,7 @@ public class bibliotecaBasica {
             String linha = sc.nextLine();
             System.out.println(linha);
         }
-        
+
         sc.close();
     }
 
@@ -131,7 +131,7 @@ public class bibliotecaBasica {
         return numeroLinhas;
     }
 
-    
+
     /**
      * Função que conta o número de colunas de um ficheiro e retorna esse valor
      * @param caminho Caminho para o ficheiro a ser lido
@@ -149,8 +149,8 @@ public class bibliotecaBasica {
         sc.close();
         return cabecalhoSeparado.length;
     }
-    
-    
+
+
     /**
      * Função que imprime uma lista de letras do alfabeto com base no número fornecido.
      * @param numero O índice da letra a ser impressa (0 para 'A', 1 para 'B', etc.).
@@ -161,5 +161,41 @@ public class bibliotecaBasica {
 
         System.out.print(lista[numero] + "   ");
     }
+
+    public static int obterIndiceFila(String fila) {
+        String[] lista = {"A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R",
+                "S", "T", "U", "V", "W", "X", "Y", "Z"};
+
+        for (int i = 0; i < lista.length; i++) {
+            if (lista[i].equalsIgnoreCase(fila)) {
+                return i;
+            }
+        }
+
+        // Retorna -1 se a fila não for encontrada
+        return -1;
+    }
+
+    public static void copywrite(String caminhoFicheiro) throws FileNotFoundException {
+        imprimirFicheiros(caminhoFicheiro);
+    }
+
+    /**
+     * Função destinada para a consulta de ficheiros
+     *
+     * @param caminho
+     * @throws FileNotFoundException
+     */
+    public static void consultarFicheiros(String caminho) throws FileNotFoundException {
+        File ficheiro = new File(caminho);
+        Scanner sc = new Scanner(ficheiro);
+
+        while (sc.hasNextLine()) {
+            String linha = sc.nextLine();
+            System.out.println(linha);
+        }
+        sc.close();
+    }
+
 }
 

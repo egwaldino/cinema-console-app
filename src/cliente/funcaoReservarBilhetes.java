@@ -1,6 +1,7 @@
 package cliente;
 
-import static geral.bibliotecaBasica.input;
+import static geral.bibliotecaBasica.*;
+
 import java.io.FileNotFoundException;
 
 public class funcaoReservarBilhetes {
@@ -75,8 +76,6 @@ public class funcaoReservarBilhetes {
      * @throws FileNotFoundException Se ocorrer algum erro ao acessar o ficheiro.
      */
     public static void reservarLugar(String[][] matriz, int quantidadeBilhetes, String nomeSala) throws FileNotFoundException {
-        
-        System.out.println("DEBUG: Entrei no método reservarLugar!");
 
         String[] filasEscolhidas = new String[quantidadeBilhetes];
         int[] lugaresEscolhidos = new int[quantidadeBilhetes];
@@ -91,7 +90,7 @@ public class funcaoReservarBilhetes {
 
 
             // Converter a fila e o lugar para o índice correspondente na matriz
-            int linha = fila.charAt(0) - 'A';
+            int linha = obterIndiceFila(fila);
             int coluna = lugar - 1;
 
             if (validarLugar(matriz, linha, coluna)) {

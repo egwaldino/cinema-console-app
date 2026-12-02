@@ -1,7 +1,7 @@
 import java.io.FileNotFoundException;
 import java.util.InputMismatchException;
 
-import static admin.bibliotecaAdmin.auth;
+import static admin.funcaoAutenticacao.auth;
 import static cliente.cliente.menuCliente;
 import static geral.bibliotecaBasica.*;
 
@@ -47,7 +47,7 @@ public class menuInicial {
                     break;
 
                 case 0: // SAIR
-                    //ENCERRANDO...
+                    copywrite("GrandeEcra_Ficheiros/GrandeEcra_Copyright.txt");
                     break;
 
 
