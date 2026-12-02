@@ -50,8 +50,6 @@ public class admin {
                     break;
 
                 case 4:
-                    
-
                     receitaFilme();
                     break;
 
@@ -60,7 +58,7 @@ public class admin {
                     break;
 
                 case 6:
-                    // resetarSala()
+                    resetarSala();
                     break;
 
                 case 0:
@@ -79,5 +77,6 @@ public class admin {
 
         } while (opcao != 0);
 
+        input.close();
     }
 }

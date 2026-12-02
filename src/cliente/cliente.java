@@ -2,7 +2,6 @@ package cliente;
 
 import java.io.FileNotFoundException;
 import java.util.InputMismatchException;
-import java.util.Scanner;
 import static cliente.bibliotecaCliente.*;
 import static geral.bibliotecaBasica.*;
 
@@ -14,7 +13,6 @@ public class cliente {
      * @throws FileNotFoundException 
      */
     public static void menuCliente() throws FileNotFoundException {
-        Scanner input = new Scanner(System.in);
 
         int opcao;
 
@@ -59,7 +57,7 @@ public class cliente {
                     break;
 
                 case 5:
-                    //reservarBilhetes()
+                    reservarBilhetes();
                     break;
 
                 case 6:

@@ -1,6 +1,8 @@
 package cliente;
 
 import static geral.bibliotecaBasica.*;
+import static cliente.funcaoReservarBilhetes.*;
+import static cliente.funcaoEscolherSala.*;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -8,9 +10,13 @@ import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class bibliotecaCliente {
-    public static void novoRegistro() {
 
-        Scanner input = new Scanner(System.in);
+    /**
+     * Função que regista um novo cliente, solicitando informações como nome, telefone e email. As informações são exibidas na tela após o registro.
+     * 
+     * @throws FileNotFoundException Se o ficheiro não existir, lança uma exceção
+     */
+    public static void novoRegistro() {
         String nome, email, telefone;
 
         System.out.println("==============================================================================\n");
@@ -35,9 +41,13 @@ public class bibliotecaCliente {
         System.out.println("\n==============================================================================\n");
     }
 
-    public static void pesquisarFilmes() throws FileNotFoundException {
-        Scanner input = new Scanner(System.in);
 
+    /**
+     * Função que permite ao cliente pesquisar filmes por gênero.
+     *
+     * @throws FileNotFoundException Se o ficheiro não existir, lança uma exceção
+     */
+    public static void pesquisarFilmes() throws FileNotFoundException {
         System.out.println("\n==============================================================================");
         System.out.println("GRANDEECRA | PESQUISAR FILMES");
         System.out.println("==============================================================================\n");
@@ -74,83 +84,17 @@ public class bibliotecaCliente {
                 System.out.println("------------------------------------------------------------------------------");
             }
         }
+
+        sc.close();
     }
 
-    public static String[][] lerFicheiroMatriz(String caminho, String separador) throws FileNotFoundException {
-
-        int numeroLinhasFicheiro = contarLinhasFicheiros(caminho);
-        int numeroColunasFicheiro = contarColunasFicheiros(caminho, separador);
-
-        String[][] matrizMapaSala = new String[numeroLinhasFicheiro][numeroColunasFicheiro];
-
-        File ficheiro = new File(caminho);
-        Scanner sc = new Scanner(ficheiro);
-
-        int linhaPreencher = 0;
-
-        while (sc.hasNextLine()) {
-            String linhaAtual = sc.nextLine();
-            String[] linhaSeparada = linhaAtual.split(separador);
-
-            for (int i = 0; i < linhaSeparada.length; i++) {
-                matrizMapaSala[linhaPreencher][i] = linhaSeparada[i];
-            }
-
-            linhaPreencher++;
-        }
-
-        return matrizMapaSala;
-    }
-
-    public static void imprimirListaAlfabetica(int numero) {
-        String[] lista = { "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R",
-                "S", "T", "U", "V", "W", "X", "Y", "Z" };
-
-        System.out.print(lista[numero] + "   ");
-    }
-
-    public static void imprimirMatriz(String[][] matriz) {
-
-        int disponiveis = 0, ocupados = 0, lotacao = 0;
-        double taxa;
-
-        System.out.print("     ");
-
-        for (int i = 0; i < matriz[0].length; i++) {
-            System.out.print((i + 1) + "   ");
-        }
-
-        System.out.println();
-
-        System.out.println("");
-        for (int linha = 0; linha < matriz.length; linha++) {
-            imprimirListaAlfabetica(linha);
-            // System.out.print((char) ('A' + linha) + " ");
-
-            for (int coluna = 0; coluna < matriz[linha].length; coluna++) {
-                if (matriz[linha][coluna].equals("1")) {
-                    System.out.print(" X  ");
-                    ocupados++;
-                } else {
-                    System.out.print(" O  ");
-                    disponiveis++;
-                }
-            }
-            System.out.println();
-        }
-
-        lotacao = disponiveis + ocupados;
-        taxa = (ocupados * 100.0) / lotacao;
-
-        System.out.println();
-        System.out.println("O - Disponivel | X - Ocupado\n");
-        System.out.println(
-                "Lotação: " + lotacao + " | " + " Disponiveis: " + disponiveis + " | " + " Ocupados: " + ocupados);
-        System.out.println("\nTaxa de ocupação: " + taxa + "%");
-    }
-
+    
+    /**
+     * Função que permite ao cliente escolher a sala de cinema.
+     *
+     * @throws FileNotFoundException Se o ficheiro não existir, lança uma exceção
+     */
     public static void escolherSala() throws FileNotFoundException {
-        Scanner input = new Scanner(System.in);
 
         int opcao;
 
@@ -175,15 +119,15 @@ public class bibliotecaCliente {
 
             switch (opcao) {
                 case 1:// VER SALA MAR
-                    imprimirMatriz(lerFicheiroMatriz("GrandeEcra_Ficheiros/Sala_Mar.csv", ";"));
+                    contarLugaresDisponiveis(lerMatrizFicheiro("GrandeEcra_Ficheiros/Sala_Mar.csv", ";"));
                     break;
 
                 case 2:// VER SALA SOL
-                    imprimirMatriz(lerFicheiroMatriz("GrandeEcra_Ficheiros/Sala_Sol.csv", ";"));
+                    contarLugaresDisponiveis(lerMatrizFicheiro("GrandeEcra_Ficheiros/Sala_Sol.csv", ";"));
                     break;
 
                 case 3:// VER SALA TERRA
-                    imprimirMatriz(lerFicheiroMatriz("GrandeEcra_Ficheiros/Sala_Terra.csv", ";"));
+                    contarLugaresDisponiveis(lerMatrizFicheiro("GrandeEcra_Ficheiros/Sala_Terra.csv", ";"));
                     break;
 
                 case 0:
@@ -197,6 +141,86 @@ public class bibliotecaCliente {
 
         } while (opcao != 0);
 
+    }
+
+    /**
+     * Função para reservar bilhetes em uma sala específica, atualizando o ficheiro correspondente.
+     *
+     * @throws FileNotFoundException Se o ficheiro não existir, lança uma exceção
+     */
+    public static void reservarBilhetes() throws FileNotFoundException {
+        int opcao;
+
+        do {
+            System.out.println("\n==============================================================================");
+            System.out.println("GRANDEECRA | RESERVAR BILHETES");
+            System.out.println("==============================================================================\n");
+            System.out.println("1 - SALA MAR");
+            System.out.println("2 - SALA SOL");
+            System.out.println("3 - SALA TERRA");
+            System.out.println("0 - VOLTAR");
+            System.out.println("\n===========================================\n");
+
+            try {
+                System.out.print("Escolhe uma sala: ");
+                opcao = input.nextInt();
+
+            } catch (InputMismatchException exec) {
+                input.nextLine();
+                opcao = -1;
+            }
+
+            switch (opcao) {
+                case 1:// SALA MAR
+                    validarQuantidadeBilhetes("GrandeEcra_Ficheiros/Sala_Mar_Copy.csv", ";", "SALA MAR");
+
+                    break;
+
+                case 2:// SALA SOL
+                    validarQuantidadeBilhetes("GrandeEcra_Ficheiros/Sala_Sol_Copy.csv", ";", "SALA SOL");
+                    break;
+
+                case 3:// SALA TERRA
+                    validarQuantidadeBilhetes("GrandeEcra_Ficheiros/Sala_Terra_Copy.csv", ";", "SALA TERRA");
+                    break;
+
+                case 0:
+                    // VOLTAR
+                    break;
+
+                default: // OPCAO INVALIDA
+                    System.out.println("\nA opção selecionada é invalida");
+                    break;
+            }
+
+        } while (opcao != 0);
+
+    }
+
+    /**
+     * Função que valida a quantidade de bilhetes a reservar, verifica se os lugares estão disponíveis e atualiza o ficheiro
+     * @param caminhoFicheiro    Caminho para o ficheiro da sala
+     * @param separador          Separador utilizado no ficheiro
+     * @param nomeSala           Nome da sala
+     * @throws FileNotFoundException Se o ficheiro não for encontrado
+     */
+    public static void validarQuantidadeBilhetes(String caminhoFicheiro, String separador, String nomeSala) throws FileNotFoundException {
+
+        // Ler a matriz do ficheiro
+        String[][] matriz = lerMatrizFicheiro(caminhoFicheiro, separador);
+
+        // Obter a quantidade de bilhetes
+        int quantidadeBilhetes = escolherBilhetes(matriz);
+
+        if (quantidadeBilhetes <= 0) {
+            return;
+        }
+
+        // Reservar os lugares na matriz
+        reservarLugar(matriz, quantidadeBilhetes, nomeSala);
+
+        // Atualizar o ficheiro de volta
+        escreverMatrizFicheiro(caminhoFicheiro, matriz, separador);
     }
 
 }
