@@ -10,7 +10,7 @@ public class bibliotecaBasica {
     /**
      * Scanner global para ser utilizado em todas as classes
      */
-    public static Scanner input = new Scanner(System.in);
+    //public static Scanner input = new Scanner(System.in);
 
 
     /**

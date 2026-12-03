@@ -2,6 +2,8 @@ package cliente;
 
 import java.io.FileNotFoundException;
 import java.util.InputMismatchException;
+import java.util.Scanner;
+
 import static cliente.funcaoRegistoCliente.*;
 import static cliente.funcaoFilmesCliente.*;
 import static cliente.funcaoSalasCliente.*;
@@ -17,6 +19,8 @@ public class cliente {
      */
     public static void menuCliente() throws FileNotFoundException {
 
+        Scanner input = new Scanner(System.in);
+        
         int opcao;
 
         do {

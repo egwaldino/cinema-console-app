@@ -3,6 +3,7 @@ package cliente;
 import static geral.bibliotecaBasica.*;
 
 import java.io.FileNotFoundException;
+import java.util.Scanner;
 
 public class funcaoReservarBilhetes {
 
@@ -13,6 +14,8 @@ public class funcaoReservarBilhetes {
      * @throws FileNotFoundException Se ocorrer algum erro ao acessar o ficheiro.
      */
     public static int escolherBilhetes(String[][] matriz) throws FileNotFoundException {
+        Scanner input = new Scanner(System.in);
+
         int quantidadeBilhetes;
 
         System.out.println("Quantos bilhetes deseja reservar? ");
@@ -39,7 +42,7 @@ public class funcaoReservarBilhetes {
         }
         return quantidadeBilhetes;
     }
-    
+
 
     /**
      * Função que valida se o lugar escolhido está disponível.
@@ -66,7 +69,7 @@ public class funcaoReservarBilhetes {
         return true;
     }
 
-    
+
     /**
      * Função que reserva os lugares na matriz e imprime a reserva efetuada.
      *
@@ -76,6 +79,7 @@ public class funcaoReservarBilhetes {
      * @throws FileNotFoundException Se ocorrer algum erro ao acessar o ficheiro.
      */
     public static void reservarLugar(String[][] matriz, int quantidadeBilhetes, String nomeSala) throws FileNotFoundException {
+        Scanner input = new Scanner(System.in);
 
         String[] filasEscolhidas = new String[quantidadeBilhetes];
         int[] lugaresEscolhidos = new int[quantidadeBilhetes];
@@ -110,7 +114,6 @@ public class funcaoReservarBilhetes {
     }
 
 
-    
     /**
      * Função que imprime a reserva efetuada pelo cliente.
      *

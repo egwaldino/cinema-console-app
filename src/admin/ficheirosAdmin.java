@@ -1,6 +1,8 @@
 package admin;
 
 import java.io.FileNotFoundException;
+import java.util.Scanner;
+
 import static geral.bibliotecaBasica.*;
 
 public class ficheirosAdmin {
@@ -11,6 +13,8 @@ public class ficheirosAdmin {
          * @throws FileNotFoundException
          */
         public static void submenuConsultarFicheiros() throws FileNotFoundException {
+            
+            Scanner input = new Scanner(System.in);
             int opcao;
 
             do {

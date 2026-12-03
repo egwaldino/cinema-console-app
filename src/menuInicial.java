@@ -1,5 +1,6 @@
 import java.io.FileNotFoundException;
 import java.util.InputMismatchException;
+import java.util.Scanner;
 
 import static admin.funcaoAutenticacao.auth;
 import static cliente.cliente.menuCliente;
@@ -10,7 +11,8 @@ import static geral.bibliotecaBasica.*;
  */
 public class menuInicial {
     public static void main(String[] args) throws FileNotFoundException {
-
+        Scanner input = new Scanner(System.in);
+        
         int opcao;
 
         do {

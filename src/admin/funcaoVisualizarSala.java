@@ -1,6 +1,8 @@
 package admin;
 
 import java.io.FileNotFoundException;
+import java.util.Scanner;
+
 import static geral.bibliotecaBasica.*;
 
 public class funcaoVisualizarSala {
@@ -12,6 +14,8 @@ public class funcaoVisualizarSala {
          * @throws FileNotFoundException Se o ficheiro não existir, lança uma exceção
          */
         public static void resetarSala() throws FileNotFoundException {
+            Scanner input = new Scanner(System.in);
+            
             System.out.println("==============================================================================\n");
             System.out.println("GRANDEECRA | RESETAR LOTAÇÃO DE UMA SALA\n");
             System.out.println("==============================================================================\n");
